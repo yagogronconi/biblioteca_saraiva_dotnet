@@ -106,8 +106,8 @@ public class LivroService : ILivroService
         if (titulo.Length > 150)
             throw new BadRequestException("O título do livro deve ter no máximo 150 caracteres.");
 
-        var isbn = livro.Isbn?.Trim() ?? string.Empty;
-        if (isbn.Length != 13 || !isbn.All(char.IsDigit))
+        var isbn = livro.Isbn ?? string.Empty;
+        if (isbn.Length != 13 || !isbn.All(char.IsAsciiDigit))
             throw new BadRequestException("O ISBN deve conter exatamente 13 dígitos numéricos.");
 
         var anoAtual = DateTime.Now.Year;
