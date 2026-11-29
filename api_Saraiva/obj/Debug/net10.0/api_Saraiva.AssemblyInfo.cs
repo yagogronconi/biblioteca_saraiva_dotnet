@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("api_Saraiva")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a0803fed533f41f3970615ac3cf570148bc85fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4bd258c6faa0103b02d15690c57e5310468f23e3")]
 [assembly: System.Reflection.AssemblyProductAttribute("api_Saraiva")]
 [assembly: System.Reflection.AssemblyTitleAttribute("api_Saraiva")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -13,40 +13,40 @@ public class AutorRepository : IAutorRepository
         _context = context;
     }
 
-    public async Task<List<Autor>> GetAllAsync()
+    public async Task<List<Autor>> ListarTodosAsync()
     {
         return await _context.Autores
             .OrderBy(a => a.Nome)
             .ToListAsync();
     }
 
-    public async Task<Autor?> GetByIdAsync(int id)
+    public async Task<Autor?> BuscarPorIdAsync(int id)
     {
         return await _context.Autores
             .FirstOrDefaultAsync(a => a.Id == id);
     }
 
-    public async Task<Autor> CreateAsync(Autor autor)
+    public async Task<Autor> AdicionarAsync(Autor autor)
     {
         _context.Autores.Add(autor);
         await _context.SaveChangesAsync();
         return autor;
     }
 
-    public async Task<Autor> UpdateAsync(Autor autor)
+    public async Task<Autor> AtualizarAsync(Autor autor)
     {
         _context.Autores.Update(autor);
         await _context.SaveChangesAsync();
         return autor;
     }
 
-    public async Task DeleteAsync(Autor autor)
+    public async Task RemoverAsync(Autor autor)
     {
         _context.Autores.Remove(autor);
         await _context.SaveChangesAsync();
     }
 
-    public async Task<bool> HasLivrosAsync(int autorId)
+    public async Task<bool> PossuiLivrosAsync(int autorId)
     {
         return await _context.Livros.AnyAsync(l => l.AutorId ==autorId);
     }

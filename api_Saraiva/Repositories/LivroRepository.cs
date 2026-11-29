@@ -38,9 +38,9 @@ public class LivroRepository : ILivroRepository
             .FirstOrDefaultAsync(l => l.Id == id);
     }
 
-    public async Task<bool> BuscarPorIsbnAsync(string isbn)
+    public async Task<Livro?> BuscarPorIsbnAsync(string isbn)
     {
-        return await _context.Livros.AnyAsync(l => l.Isbn == isbn);
+        return await _context.Livros.FirstOrDefaultAsync(l => l.Isbn == isbn);
     }
 
     public async Task<bool> PossuiEmprestimosAsync(int livroId)

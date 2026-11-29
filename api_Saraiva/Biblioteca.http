@@ -1,0 +1,134 @@
+@api_Saraiva_HostAddress = http://localhost:5198
+
+### ==========================================
+### 1. AUTORES (5 Endpoints)
+### ==========================================
+
+### 1.1 Listar todos os autores (200 - ordenado por Nome A-Z)
+GET {{baseUrl}}/api/autores
+Accept: application/json
+
+### 1.2 Buscar autor por ID (200 ou 404)
+GET {{baseUrl}}/api/autores/1
+Accept: application/json
+
+### 1.3 Criar novo autor (201 ou 400)
+POST {{baseUrl}}/api/autores
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis",
+  "nacionalidade": "Brasileira"
+}
+
+### 1.4 Atualizar autor (200, 400 ou 404)
+PUT {{baseUrl}}/api/autores/1
+Content-Type: application/json
+
+{
+  "nome": "Joaquim Maria Machado de Assis",
+  "nacionalidade": "Brasileira"
+}
+
+### 1.5 Excluir autor (204, 404 ou 409)
+DELETE {{baseUrl}}/api/autores/1
+
+
+### ==========================================
+### 2. LIVROS (5 Endpoints)
+### ==========================================
+
+### 2.1 Listar todos os livros (200 - ordenado por Título, com Autor)
+GET {{baseUrl}}/api/livros
+Accept: application/json
+
+### 2.1b Filtrar livros por autorId (200 - retorna lista vazia se autor não existir)
+GET {{baseUrl}}/api/livros?autorId=1
+Accept: application/json
+
+### 2.2 Buscar livro por ID (200 ou 404)
+GET {{baseUrl}}/api/livros/1
+Accept: application/json
+
+### 2.3 Criar novo livro (201, 400, 404 ou 409)
+POST {{baseUrl}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "isbn": "9788535910663",
+  "anoPublicacao": 1899,
+  "autorId": 1
+}
+
+### 2.4 Atualizar livro (200, 400, 404 ou 409)
+PUT {{baseUrl}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro (Edição Especial)",
+  "isbn": "9788535910663",
+  "anoPublicacao": 1899,
+  "autorId": 1
+}
+
+### 2.5 Excluir livro (204, 404 ou 409)
+DELETE {{baseUrl}}/api/livros/1
+
+
+### ==========================================
+### 3. EMPRÉSTIMOS (4 Endpoints)
+### ==========================================
+
+### 3.1 Listar todos os empréstimos (200 - mais recente primeiro)
+GET {{baseUrl}}/api/emprestimos
+Accept: application/json
+
+### 3.1b Listar apenas empréstimos em aberto (200)
+GET {{baseUrl}}/api/emprestimos?somenteAbertos=true
+Accept: application/json
+
+### 3.2 Buscar empréstimo por ID (200 ou 404)
+GET {{baseUrl}}/api/emprestimos/1
+Accept: application/json
+
+### 3.3 Registrar empréstimo (201, 400, 404 ou 409)
+POST {{baseUrl}}/api/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 1,
+  "nomeLeitor": "Maria Souza"
+}
+
+### 3.4 Registrar devolução (200, 404 ou 409 - sem corpo)
+PUT {{baseUrl}}/api/emprestimos/1/devolucao
+
+
+### ==========================================
+### 4. TESTES DE ERRO
+### ==========================================
+
+### Erro 400 - Bad Request (ISBN inválido com hífen / menos de 13 dígitos)
+POST {{baseUrl}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Memórias Póstumas de Brás Cubas",
+  "isbn": "978-853591",
+  "anoPublicacao": 1881,
+  "autorId": 1
+}
+
+### Erro 404 - Not Found (Buscar autor inexistente)
+GET {{baseUrl}}/api/autores/9999
+Accept: application/json
+
+### Erro 409 - Conflict (Emprestar livro que já está emprestado)
+POST {{baseUrl}}/api/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 1,
+  "nomeLeitor": "João Silva"
+}

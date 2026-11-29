@@ -4,10 +4,10 @@ namespace BibliotecaApi.Repositories.Interfaces;
 
 public interface IAutorRepository
 {
-    Task<List<Autor>> GetAllAsync();
-    Task<Autor?> GetByIdAsync(int id);
-    Task<Autor> CreateAsync(Autor autor);
-    Task<Autor> UpdateAsync(Autor autor);
-    Task DeleteAsync(Autor autor);
-    Task<bool> HasLivrosAsync(int autorId);
+    Task<List<Autor>> ListarTodosAsync();
+    Task<Autor?> BuscarPorIdAsync(int id);
+    Task<Autor> AdicionarAsync(Autor autor);
+    Task<Autor> AtualizarAsync(Autor autor);
+    Task RemoverAsync(Autor autor);
+    Task<bool> PossuiLivrosAsync(int autorId);
 }
